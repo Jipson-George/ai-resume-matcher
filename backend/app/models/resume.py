@@ -15,9 +15,9 @@ class Resume(Base):
         nullable=False
     )
 
-    file_path: Mapped[str] = mapped_column(
+    file_path: Mapped[str | None] = mapped_column(
         String(500),
-        nullable=False
+        nullable=True
     )
 
     parsed_content: Mapped[str | None] = mapped_column(
@@ -35,4 +35,10 @@ class Resume(Base):
     candidate = relationship(
         "Candidate",
         back_populates="resumes"
+    )
+
+    items = relationship(
+        "ResumeItem",
+        back_populates="resume",
+        cascade="all, delete-orphan"
     )

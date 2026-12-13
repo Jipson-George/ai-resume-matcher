@@ -1,5 +1,5 @@
 from sqlalchemy import String, Text
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from pgvector.sqlalchemy import Vector
 
 from app.db.base import Base
@@ -26,3 +26,9 @@ class Job(Base):
     )
 
     embedding = mapped_column(Vector(1536), nullable=True)
+
+    requirements = relationship(
+        "JobRequirement",
+        back_populates="job",
+        cascade="all, delete-orphan"
+    )
